@@ -5,11 +5,11 @@ http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>scicompj</groupId>
-	<artifactId>PluginTemplate</artifactId>
+	<artifactId>HierarchicalWatershed</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
-	<name>plugins/PluginTemplate.jar</name>
-	<description>Simple plugin template</description>
+	<name>plugins/HierarchicalWatershed.jar</name>
+	<description>Hierarchical Watershed Segmentation for Imago software</description>
 
     <properties>
 	<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
