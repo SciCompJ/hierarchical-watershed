@@ -9,10 +9,10 @@ import java.io.IOException;
 
 import org.junit.Test;
 
-import net.sci.array.scalar.ScalarArray;
-import net.sci.array.scalar.ScalarArray2D;
-import net.sci.array.scalar.UInt8Array;
-import net.sci.array.scalar.UInt8Array2D;
+import net.sci.array.numeric.ScalarArray;
+import net.sci.array.numeric.ScalarArray2D;
+import net.sci.array.numeric.UInt8Array;
+import net.sci.array.numeric.UInt8Array2D;
 import net.sci.image.Image;
 import net.sci.image.io.TiffImageReader;
 
@@ -40,7 +40,7 @@ public class HierarchicalWatershed2DTest
 //        ConsoleAlgoListener.monitor(algo);
         
         ScalarArray2D<?> result = algo.processScalar2d(array);
-//        System.out.println(UInt8Array2D.wrap(UInt8Array.wrap(result)));
+        UInt8Array2D.wrap(UInt8Array.wrap(result)).printContent(System.out);
         
         // check size
         assertEquals(array.size(0), result.size(0));

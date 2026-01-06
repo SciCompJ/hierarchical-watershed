@@ -15,12 +15,12 @@ import net.sci.algo.AlgoStub;
 import net.sci.array.Array;
 import net.sci.array.ArrayOperator;
 import net.sci.array.binary.BinaryArray2D;
-import net.sci.array.scalar.Float32Array2D;
-import net.sci.array.scalar.IntArray2D;
-import net.sci.array.scalar.ScalarArray;
-import net.sci.array.scalar.ScalarArray2D;
+import net.sci.array.numeric.Float32Array2D;
+import net.sci.array.numeric.IntArray2D;
+import net.sci.array.numeric.ScalarArray;
+import net.sci.array.numeric.ScalarArray2D;
 import net.sci.image.binary.BinaryImages;
-import net.sci.image.data.Connectivity2D;
+import net.sci.image.connectivity.Connectivity2D;
 import net.sci.image.morphology.MinimaAndMaxima;
 import net.sci.image.morphology.extrema.RegionalExtrema2D;
 
@@ -280,7 +280,7 @@ public class HierarchicalWatershed2D extends AlgoStub implements ArrayOperator
                     if (label > 0)
                     {
                         // Iterate over neighbors of current pixel
-                        for (int[] pos : connectivity.getNeighbors(x, y))
+                        for (int[] pos : connectivity.neighbors(x, y))
                         {
                             // coordinates of neighbor pixel
                             int x2 = pos[0];
@@ -345,7 +345,7 @@ public class HierarchicalWatershed2D extends AlgoStub implements ArrayOperator
                 // Iterate over the neighbors of current pixel to identify:
                 // (1) its surrounding basins and (2) the neighbor pixels to
                 // enqueue
-                for (int[] pos : connectivity.getNeighbors(x, y))
+                for (int[] pos : connectivity.neighbors(x, y))
                 {                                       
                     // Look in neighborhood for labeled pixels with
                     // smaller or equal original value
@@ -360,7 +360,8 @@ public class HierarchicalWatershed2D extends AlgoStub implements ArrayOperator
                         if (label == 0)
                         {
                             // If pixel was not yet considered, add it to the queue
-                            neighbors.add(new Record(x2, y2, array.getValue(x2, y2), timeStamp++));
+                            Record rec2 = new Record(x2, y2, array.getValue(x2, y2), timeStamp++);
+                            neighbors.add(rec2);
                         }
                         else if (label > 0)
                         {

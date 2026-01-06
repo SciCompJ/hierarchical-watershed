@@ -3,15 +3,15 @@
  */
 package imago.incub.image.morphology.watershed;
 
-import imago.app.ImageHandle;
 import imago.gui.FramePlugin;
 import imago.gui.GenericDialog;
 import imago.gui.ImagoFrame;
-import imago.gui.frames.ImageFrame;
+import imago.image.ImageFrame;
+import imago.image.ImageHandle;
 import net.sci.array.Array;
 import net.sci.array.ArrayOperator;
 import net.sci.image.Image;
-import net.sci.image.data.Connectivity2D;
+import net.sci.image.connectivity.Connectivity2D;
 
 
 /**
@@ -79,7 +79,7 @@ public class HierarchicalWatershedPlugin implements FramePlugin
         // setup name of result image
         resultImage.setName(image.getName() + "-HierWat" + connStrings[connIndex]);
         
-		imageFrame.createImageFrame(resultImage); 
+        ImageFrame.create(resultImage, frame);
 	}
 
     /**
