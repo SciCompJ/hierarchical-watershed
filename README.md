@@ -1,18 +1,15 @@
-# plugin-template
-Simple plugin template for the Imago project.
+# Hierarchical watershed
+A plugin for the Imago application that allows to perform **hierarchical watershed segmentation** on grayscale or intensity images.
 
-## How to use
+## Installation
 
-Installation:
-* create a new project from this template
-* clone it locally
+* download the jar filefrom the latest release
+* copy the file into the "plugins" directory of your local Imago installation
 
-Configuration:
-* update the `pom.xml` file with information relevant to the plugin to create (in particular the "artifactId" tag)
-* add necessary dependencies if needed (note: CS4J and Imago are not available as dependencies yet)
+## Usage
 
-Edition:
-* start from the file `my.plugin.HelloImagoPlugin` to develop own plugin and asociated files
-* update the `plugins.config` configuration file
+When an image is open, choose the option "Segmentation > Hierarchical Watershed" from the menu. A dialog opens to select the connectivity to use (C4 is fine for most usages).
 
-Package into a jar file, and put into the `plugins` directory of the current imago installation (can be the development version if necessary).
+The plugin performs hierarchical watershed algorithm on the current image, and opens a new image that show the **dynamic** associated to each boundary.
+By checking interactively the values of the boundary, it is easy to choose a threshold value that will result in a suitable segmented image.
+
